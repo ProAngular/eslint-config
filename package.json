@@ -2,7 +2,39 @@
   "name": "@proangular/eslint-config",
   "version": "22.0.0",
   "description": "Shared ESLint configuration for Angular and TypeScript projects.",
+  "keywords": [
+    "angular",
+    "angular-eslint",
+    "code-style",
+    "config",
+    "eslint",
+    "eslint-config",
+    "eslintconfig",
+    "linting",
+    "typescript",
+    "typescript-eslint"
+  ],
+  "homepage": "https://www.proangular.com",
+  "bugs": {
+    "url": "https://github.com/ProAngular/eslint-config/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProAngular/eslint-config.git"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/proangular"
+  },
   "license": "MIT",
+  "author": "Pro Angular <webmaster@proangular.com>",
+  "contributors": [
+    {
+      "name": "Cody Tolene",
+      "email": "webmaster@codytolene.com",
+      "url": "https://www.codytolene.com"
+    }
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -13,17 +45,26 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc --project tsconfig.build.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings=0",
+    "prepack": "npm run build",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "update:packages:check": "ncu",
     "update:packages:run": "ncu -u"
   },
+  "engines": {
+    "node": ">=24.15.0 <25",
+    "npm": ">=12.2.2 <13"
+  },
+  "packageManager": "npm@12.2.2",
   "peerDependencies": {
     "eslint": "^10.0.0",
     "typescript": ">=6.0.0 <6.1.0"
@@ -50,10 +91,5 @@
     "rxjs": "^7.8.2",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
-  },
-  "engines": {
-    "node": ">=24.15.0 <25",
-    "npm": ">=12.2.2 <13"
-  },
-  "packageManager": "npm@12.2.2"
+  }
 }
