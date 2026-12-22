@@ -1,0 +1,59 @@
+{
+  "name": "@proangular/eslint-config",
+  "version": "22.0.0",
+  "description": "Shared ESLint configuration for Angular and TypeScript projects.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "update:packages:check": "ncu",
+    "update:packages:run": "ncu -u"
+  },
+  "peerDependencies": {
+    "eslint": "^10.0.0",
+    "typescript": ">=6.0.0 <6.1.0"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/eslint-plugin": "^1.6.28",
+    "angular-eslint": "^22.9.0",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-plugin-jsdoc": "^65.9.1",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "typescript-eslint": "^8.77.0"
+  },
+  "devDependencies": {
+    "@angular/core": "^22.3.4",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "npm-check-updates": "^23.1.1",
+    "prettier": "^3.10.3",
+    "rxjs": "^7.8.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25",
+    "npm": ">=12.2.2 <13"
+  },
+  "packageManager": "npm@12.2.2"
+}
