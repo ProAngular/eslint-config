@@ -65,7 +65,8 @@ in [src/rules](src/rules).
   plus the recommended presets from ESLint, angular-eslint (TypeScript,
   templates and template accessibility) and the Vitest plugin for `*.spec.ts`.
 - Explicit types on variables, class fields, parameters and return values. No
-  `any`, no non-null assertions and no unsafe casts.
+  `any`, no non-null assertions and no unsafe casts. Names ending in `Codec`
+  need no annotation, because a codec is the source of its type.
 - String enums only, and a `switch` that handles every member.
 - Class members in order: constructor, static fields, private, public and
   protected fields, static methods, then public, protected and private methods.

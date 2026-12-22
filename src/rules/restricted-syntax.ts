@@ -27,17 +27,19 @@ export const RESTRICTED_SYNTAX: RestrictedSyntax[] = [
     message: 'Export names explicitly. Do not use export *.',
   },
   // TypeScript does not allow an annotation on the loop variable of `for...of`
-  // and `for...in`, so only that variable is skipped.
+  // and `for...in`, so that variable is skipped. So is a name ending in `Codec`,
+  // because a codec is the source of its type and an annotation would repeat it.
   {
     selector:
-      'VariableDeclarator:not(ForOfStatement > VariableDeclaration > VariableDeclarator, ForInStatement > VariableDeclaration > VariableDeclarator):not([id.typeAnnotation])',
+      'VariableDeclarator:not(ForOfStatement > VariableDeclaration > VariableDeclarator, ForInStatement > VariableDeclaration > VariableDeclarator):not([id.typeAnnotation]):not([id.name=/Codec$/])',
     message: 'Give every variable an explicit type.',
   },
   // `protected readonly ThemeEnum = ThemeEnum;` is how a component exposes an
-  // enum to its template, so that one form needs no annotation.
+  // enum to its template, so that form needs no annotation. Neither does a codec,
+  // such as a model's `static readonly Codec`.
   {
     selector:
-      ":matches(PropertyDefinition, AccessorProperty):not([typeAnnotation]):not([key.name=/Enum$/][value.type='Identifier'][value.name=/Enum$/])",
+      ":matches(PropertyDefinition, AccessorProperty):not([typeAnnotation]):not([key.name=/Codec$/]):not([key.name=/Enum$/][value.type='Identifier'][value.name=/Enum$/])",
     message: FIELD_MESSAGE,
   },
   {
