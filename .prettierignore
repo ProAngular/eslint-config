@@ -1,0 +1,11 @@
+# Dependencies and caches
+node_modules/
+.cache/
+
+# Build and test output
+dist/
+coverage/
+*.log
+
+# Fixtures that are wrong on purpose
+fixtures/**/bad*.*

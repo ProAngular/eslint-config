@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "composite": true },
+  "include": ["shared/**/*.ts", "src/**/*.ts"],
+  "references": []
+}

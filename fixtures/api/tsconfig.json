@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "types": [],
+    "noEmit": true,
+    "paths": {
+      "shared/*": ["../shared/*"],
+      "src/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}
