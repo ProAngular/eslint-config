@@ -1,16 +1,17 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import type { ESLint } from 'eslint';
+import prettierConflicts from 'eslint-config-prettier';
+import { type Options, check, format, resolveConfig } from 'prettier';
+import { describe, expect, it } from 'vitest';
+
 import {
   FIXTURES_DIRECTORY,
   createFixtureLinter,
   isBadFixture,
   listFixtures,
 } from './testing.ts';
-import type { ESLint } from 'eslint';
-import prettierConflicts from 'eslint-config-prettier';
-import { type Options, check, format, resolveConfig } from 'prettier';
-import { describe, expect, it } from 'vitest';
 
 const FIXER: ESLint = createFixtureLinter(true);
 const FIXTURES: string[] = listFixtures('{api,shared,src}/**');

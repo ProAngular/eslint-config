@@ -1,5 +1,6 @@
-import { RESTRICTED_SYNTAX } from './restricted-syntax.ts';
 import type { Linter } from 'eslint';
+
+import { RESTRICTED_SYNTAX } from './restricted-syntax.ts';
 
 /** Turns a kebab-case selector prefix into the camelCase directives use. */
 function toCamelCase(prefix: string): string {

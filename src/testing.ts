@@ -1,8 +1,9 @@
 import { globSync } from 'node:fs';
 import path from 'node:path';
 
-import { createConfig } from './create-config.ts';
 import { ESLint } from 'eslint';
+
+import { createConfig } from './create-config.ts';
 
 /** The workspace every fixture lives in, laid out like a real project. */
 export const FIXTURES_DIRECTORY: string = path.resolve('fixtures');

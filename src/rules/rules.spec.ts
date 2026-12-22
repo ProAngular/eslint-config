@@ -1,10 +1,11 @@
 import { globSync, readFileSync } from 'node:fs';
 
+import { describe, expect, it } from 'vitest';
+
 import { IMPORT_RULES, createBoundaryRules } from './boundaries.ts';
 import { SPEC_RULES } from './specs.ts';
 import { TEMPLATE_RULES } from './templates.ts';
 import { createTypeScriptRules } from './typescript.ts';
-import { describe, expect, it } from 'vitest';
 
 const SOURCE_FILES: string[] = globSync('src/rules/*.ts').filter(
   (file: string): boolean => !file.endsWith('.spec.ts'),

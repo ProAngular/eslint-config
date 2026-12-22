@@ -1,3 +1,6 @@
+import { ESLint, type Linter } from 'eslint';
+import { describe, expect, it } from 'vitest';
+
 import { createConfig } from './create-config.ts';
 import { createBoundaryRules } from './rules/boundaries.ts';
 import { SPEC_RULES } from './rules/specs.ts';
@@ -10,8 +13,6 @@ import {
   listFixtures,
   readRuleId,
 } from './testing.ts';
-import { ESLint, type Linter } from 'eslint';
-import { describe, expect, it } from 'vitest';
 
 const RESULTS: Map<string, ESLint.LintResult> = await lintFixtures();
 

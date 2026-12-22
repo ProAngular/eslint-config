@@ -1,14 +1,5 @@
 import path from 'node:path';
 
-import {
-  IMPORT_RULES,
-  ROUTE_IMPORT_RULES,
-  SHARED_IMPORT_RULES,
-  createBoundaryRules,
-} from './rules/boundaries.ts';
-import { SPEC_RULES } from './rules/specs.ts';
-import { TEMPLATE_RULES } from './rules/templates.ts';
-import { createTypeScriptRules } from './rules/typescript.ts';
 import js from '@eslint/js';
 import vitest from '@vitest/eslint-plugin';
 import angular from 'angular-eslint';
@@ -19,6 +10,16 @@ import jsdoc from 'eslint-plugin-jsdoc';
 import perfectionist from 'eslint-plugin-perfectionist';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
+
+import {
+  IMPORT_RULES,
+  ROUTE_IMPORT_RULES,
+  SHARED_IMPORT_RULES,
+  createBoundaryRules,
+} from './rules/boundaries.ts';
+import { SPEC_RULES } from './rules/specs.ts';
+import { TEMPLATE_RULES } from './rules/templates.ts';
+import { createTypeScriptRules } from './rules/typescript.ts';
 
 /** What a repository tells the shared config about itself. */
 export interface ConfigOptions {
