@@ -10,5 +10,8 @@ export default defineConfig({
     },
     environment: 'node',
     include: ['src/**/*.spec.ts'],
+    // The first lint in each TypeScript project loads that whole project, which
+    // can take longer than the default 5 seconds on a slow CI runner.
+    testTimeout: 30_000,
   },
 });
