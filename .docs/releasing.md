@@ -12,9 +12,9 @@ package. Nobody tags or publishes by hand after the first-time setup below.
    for the Verify workflow to pass.
 4. Squash merge it.
 
-The Release workflow then runs the checks again, creates the `vX.Y.Z` tag and
-publishes that tag to npm with provenance. If the tag already exists it stops
-without publishing.
+The Release workflow then creates the `vX.Y.Z` tag and publishes that tag to npm
+with provenance. It does not repeat the checks, so the pull request is the only
+gate. If the tag already exists it stops without publishing.
 
 If publishing fails after the tag was created, fix the cause and use "Re-run
 failed jobs" on that run. A new run finds the tag and publishes nothing.
